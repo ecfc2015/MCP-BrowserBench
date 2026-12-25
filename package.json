@@ -1,0 +1,42 @@
+{
+  "name": "mcp-browserbench",
+  "version": "1.0.0",
+  "description": "Open, neutral, zero-dependency benchmark harness for Model Context Protocol (MCP) browser servers — measures real LLM token usage, response bytes, wall-clock latency, cold startup & peak RAM across identical web tasks.",
+  "type": "module",
+  "bin": {
+    "mcp-browserbench": "bin/mcp-browserbench.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "presets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "benchmark",
+    "browser",
+    "ai-agents",
+    "llm-tokens",
+    "performance",
+    "claude-code",
+    "cursor",
+    "codex",
+    "antigravity"
+  ],
+  "author": "Mahmud Hamam (Hamam Tech) <https://hamam.shiklikofficial.com/>",
+  "license": "MIT",
+  "homepage": "https://github.com/ecfc2015/MCP-BrowserBench",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ecfc2015/MCP-BrowserBench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ecfc2015/MCP-BrowserBench/issues"
+  }
+}
