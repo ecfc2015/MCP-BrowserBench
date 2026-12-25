@@ -1,1 +1,49 @@
-{}
+{
+  "defaultUrls": [
+    { "label": "Wikipedia (MCP)", "url": "https://en.wikipedia.org/wiki/Model_Context_Protocol" },
+    { "label": "Hacker News", "url": "https://news.ycombinator.com/" },
+    { "label": "GitHub Repo", "url": "https://github.com/ecfc2015/hamam-browser-dev-docs" }
+  ],
+  "servers": {
+    "hamam-markdown": {
+      "name": "Hamam Browser MCP (Markdown · 1-Call)",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "hamam-browser-mcp", "--headless", "--turbo", "--port=19421"],
+      "strategy": "hamam-single-call-markdown",
+      "notes": "Single round-trip browser_navigate(include_markdown: true) with Turbo mode"
+    },
+    "hamam-dom": {
+      "name": "Hamam Browser MCP (Compact DOM Map)",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "hamam-browser-mcp", "--headless", "--turbo", "--port=19422"],
+      "strategy": "hamam-single-call-dom",
+      "notes": "Single round-trip browser_navigate(include_dom_map: true) with Turbo mode"
+    },
+    "hamam-batch": {
+      "name": "Hamam Browser MCP (Local Batch · MD+DOM)",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "hamam-browser-mcp", "--headless", "--turbo", "--port=19423"],
+      "strategy": "hamam-batch",
+      "notes": "Single local browser_batch executing navigate + get_markdown + get_dom_map"
+    },
+    "playwright-mcp": {
+      "name": "Playwright MCP (Accessibility Snapshot)",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--headless"],
+      "strategy": "auto",
+      "notes": "Standard @playwright/mcp server returning accessibility tree snapshots"
+    },
+    "chrome-devtools-mcp": {
+      "name": "Chrome DevTools MCP (Snapshot)",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest", "--headless"],
+      "strategy": "auto",
+      "notes": "Official Chrome DevTools MCP server returning page snapshots"
+    }
+  }
+}
